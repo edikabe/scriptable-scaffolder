@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scripts for iPhone · Edikabe</title>
+  <meta name="description" content="Discover and install Edikabe’s iOS scripts and widgets for Scriptable.">
+  <style>
+    :root { font: 110%/1.5 system-ui, sans-serif; color: #172f29; background: #f7f6f0; }
+    body { max-width: 58rem; margin: auto; padding: 0 5vw 3rem; }
+    header, nav, .heading, .links { display: flex; align-items: center; gap: 1rem; }
+    header, .heading { justify-content: space-between; }
+    header { padding: 1.4rem 0; border-bottom: 1px solid #d5dad1; font-size: .9rem; }
+    header b { font-size: 1.1rem; letter-spacing: -.04em; }
+    header b::before { content: '✳'; color: #dc5128; margin-right: .4rem; }
+    a { color: inherit; text-underline-offset: .2em; }
+    .heading { margin: clamp(2rem, 7vw, 5rem) 0 1.6rem; flex-wrap: wrap; }
+    h1, h2 { margin: 0; line-height: 1.05; letter-spacing: -.055em; }
+    h1 { font-size: clamp(2.2rem, 6vw, 4rem); }
+    h1 span { color: #dc5128; }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); overflow-wrap: anywhere; }
+    nav[hidden] { display: none; }
+    nav { font-variant-numeric: tabular-nums; gap: .6rem; }
+    button { font: inherit; font-size: 1.3rem; width: 2.7rem; height: 2.7rem; border: 1px solid; border-radius: 50%; color: inherit; background: transparent; cursor: pointer; }
+    button:disabled { opacity: .3; cursor: default; }
+    .gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 1.6rem; }
+    article { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1.1fr; scroll-snap-align: start; background: white; }
+    .info { align-self: center; padding: clamp(1.4rem, 5vw, 3.5rem); }
+    .category { font: bold .8rem ui-monospace, monospace; color: #43675c; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 1rem; }
+    .links { flex-wrap: wrap; margin-top: 2rem; font-size: .9rem; font-weight: 600; }
+    .install { background: #153f33; color: white; border-radius: 2rem; padding: .8rem 1.3rem; text-decoration: none; }
+    .install:hover, button:enabled:hover { background: #276451; color: white; }
+    .preview { position: relative; display: grid; place-items: center; overflow: hidden; background: #a4e5be; min-height: 16rem; }
+    .preview img { width: 100%; height: 100%; object-fit: contain; }
+    .preview svg { position: absolute; width: 100%; height: 100%; }
+    .widget { position: relative; width: 10rem; padding: 1.25rem; transform: rotate(-5deg); color: white; background: #103d32; border-radius: 2.6rem; box-shadow: 0 1.3rem 2rem #103d3240; line-height: 1.35; }
+    .widget b { color: #b6ffbe; }
+    .widget strong { display: block; margin-top: 1.2rem; font-size: 2.3rem; letter-spacing: -.05em; }
+    .widget small { display: flex; justify-content: space-between; margin-top: 1rem; color: #c4dfce; }
+    @media (max-width: 44rem) {
+      article { grid-template-columns: 100%; grid-template-rows: 16rem auto; }
+      .widget { transform: scale(.85) rotate(-5deg); }
+      .links { margin-top: 1.2rem; }
+    }
+    @media (prefers-reduced-motion: no-preference) { .gallery { scroll-behavior: smooth; } }
+  </style>
+</head>
+<body>
+  <header>
+    <b>Edikabe</b>
+    <a href="https://apps.apple.com/app/scriptable/id1405459188">Get Scriptable ↗</a>
+  </header>
+  <main>
+    <div class="heading">
+      <h1>Scripts for iPhone<span>.</span></h1>
+      <nav hidden aria-label="Browse scripts">
+        <button aria-label="Previous script">←</button>
+        <output></output>
+        <button aria-label="Next script">→</button>
+      </nav>
+    </div>
+    <section class="gallery" aria-label="Scriptable catalog" tabindex="0">
+      <article>
+        <div class="preview" aria-hidden="true">
+          <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke-width="12">
+            <path stroke="#67c599" d="M-20 240H70L290 20V-20M110 430V355L260 205H420"/>
+            <path stroke="#f9ffce" d="M-20 12L380 412M-20 390L335 35H420"/>
+            <g stroke="#153f33" stroke-width="5" fill="white">
+              <circle cx="52" cy="84" r="10"/><circle cx="335" cy="35" r="10"/>
+              <circle cx="46" cy="324" r="10"/><circle cx="320" cy="352" r="10"/>
+            </g>
+          </svg>
+          <div class="widget">
+            <b>C6 → Hermeland</b><br>Couchant
+            <strong>08:12</strong>Next: 08:22 · 08:32
+            <small>Updated 08:05 <span>↻</span></small>
+          </div>
+        </div>
+        <div class="info">
+          <p class="category">Widget · iOS 17+</p>
+          <h2>NaolibGO</h2>
+          <p>See the next bus or tram departures from your chosen stop in Nantes, right on your Home Screen or Lock Screen.</p>
+          <div class="links">
+            <a class="install" href="https://edikabe.github.io/naolibgo/">Install NaolibGO →</a>
+            <a href="https://github.com/edikabe/naolibgo">Source code ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    const gallery = document.querySelector('.gallery');
+    const count = gallery.childElementCount;
+    if (count > 1) {
+      const nav = document.querySelector('nav');
+      const [previous, next] = nav.querySelectorAll('button');
+      const position = nav.querySelector('output');
+      nav.hidden = false;
+      function update() {
+        const index = Math.round(gallery.scrollLeft / gallery.clientWidth);
+        previous.disabled = index === 0;
+        next.disabled = index === count - 1;
+        const label = `${index + 1} / ${count}`;
+        if (position.value !== label) position.value = label;
+      }
+      previous.onclick = () => gallery.scrollBy(-gallery.clientWidth, 0);
+      next.onclick = () => gallery.scrollBy(gallery.clientWidth, 0);
+      gallery.addEventListener('scroll', update);
+      window.addEventListener('resize', update);
+      update();
+    }
+  </script>
+</body>
+</html>

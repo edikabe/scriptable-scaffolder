@@ -1,0 +1,10 @@
+{
+  "name": "scriptable-scaffolder",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "create:script": "node create.mjs",
+    "test": "node --test test/create.test.mjs"
+  }
+}

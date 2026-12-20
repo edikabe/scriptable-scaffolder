@@ -1,0 +1,19 @@
+{
+  "name": "__SLUG__",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc && node scripts/package-scriptable.ts",
+    "package:scriptable": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test test/widget.test.ts test/package.test.ts",
+    "lint": "tsc && tsc --noEmit --target ES2022 --module NodeNext --moduleResolution NodeNext --types node scripts/*.ts test/*.test.ts && biome check src/__NAME__.ts scripts/*.ts test/*.test.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "^26.6.12",
+    "@types/scriptable-ios": "^1.7.9",
+    "typescript": "~5.9.3"
+  }
+}
